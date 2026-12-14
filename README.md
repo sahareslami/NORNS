@@ -30,11 +30,11 @@ included in the repository; `reproduce.sh` skips the OneDrive corpus when
 git clone https://github.com/sahareslami/NORNS.git
 cd NORNS
 pip install -r requirements.txt
-bash reproduce.sh -s full
+bash reproduce.sh
 ```
-This takes about 12 hours on 8 cores to reproduce the results of the paper,
-creating a directory `results` with the figures in `results/figures`. The
-figures are numbered to match the paper; the
+This runs the full evaluation. It takes about 12 hours on 8 cores to
+reproduce the results of the paper, creating a directory `results` with the
+figures in `results/figures`. The figures are numbered to match the paper; the
 [step-by-step guide](experiments/README.md#output) describes everything else
 that is saved. To check the code faster, two smaller scales are provided.
 
@@ -46,16 +46,16 @@ findutils. The package versions are pinned in `requirements.txt`.
 
 | Scale | Flag | What it runs | Time (8 cores) |
 | --- | --- | --- | --- |
-| `full` | `-s full` | Every corpus, as in the paper. | about 12 hours |
+| `full` (default) | `-s full`, or no flag | Every corpus, as in the paper. | about 12 hours |
 | `fewer-objects` | `-s fewer-objects` | The four Google corpuses with fewer objects per day. Reproduces the trends of every figure; NORNS's improvement is somewhat smaller than in the paper. | about 1 hour 45 minutes |
-| `one-corpus` | `-s one-corpus`, or no flag | One Google corpus with the parameters of the paper. Corpus C is the default; `-c A\|B\|D` selects another. Reproduces the paper's numbers for that corpus, for every figure except Fig. 8. | about 17 minutes for Corpus C; 1 to 2 hours for A, B or D |
+| `one-corpus` | `-s one-corpus` | One Google corpus with the parameters of the paper. Corpus C is the default; `-c A\|B\|D` selects another. Reproduces the paper's numbers for that corpus, for every figure except Fig. 8. | about 17 minutes for Corpus C; 3 to 4 hours for A, B or D |
 
 Corpus C is the default of the `one-corpus` scale because it is by far the
 fastest to simulate: about 17 minutes are enough to test the code and
-reproduce the paper's numbers for one corpus, with `bash reproduce.sh`. The
-other corpuses run the same way, e.g. `bash reproduce.sh -c A`,
-but take longer: roughly 1 to 1.5 hours for Corpus A or D and about 2 hours
-for Corpus B.
+reproduce the paper's numbers for one corpus, with
+`bash reproduce.sh -s one-corpus`. The other corpuses run the same way, e.g.
+`bash reproduce.sh -c A`, but take longer: about 3 hours for Corpus A or D
+and about 4 hours for Corpus B.
 
 All scales simulate 1000 days, as the simulated storage system needs to reach
 steady state. Simulations are deterministic, so the `one-corpus` and `full`
@@ -75,9 +75,11 @@ The same evaluation runs in a container, with the results written to a
 `results` folder on the host:
 ```bash
 docker build -t norns .
-docker run --rm -v "$(pwd)/results:/norns/results" norns
+mkdir -p results
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/results:/norns/results" norns
 ```
-Anything after the image name goes to `reproduce.sh`, e.g. `norns -s full`.
+`mkdir` and `--user` make the results belong to you instead of root. Anything
+after the image name goes to `reproduce.sh`, e.g. `norns -s one-corpus`.
 
 ## Nomenclature
 Some names in the code differ from the terms of the paper:

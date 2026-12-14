@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 
 ALL_FIGURES="fig1,fig3,fig4,fig5,fig6,fig7,fig8,fig9,fig10"
 
-SCALE="one-corpus"
-ONE_CORPUS="C"
+SCALE=""            # set below: full, or one-corpus when -c is given
+ONE_CORPUS=""
 FIGURES="$ALL_FIGURES"
 JOBS="${JOBS:-8}"
 RESULTS="results"
@@ -27,16 +27,16 @@ usage() {
 reproduce.sh [--scale SCALE] [--corpus A|B|C|D] [--figures LIST] [--jobs N]
              [--out DIR] [--plot-only]
 
-  -s, --scale SCALE   how much to simulate (default: one-corpus)
-        one-corpus      one Google corpus with the simulation parameters of the
-                        paper; gives the paper's numbers for that corpus, for
-                        every figure except Fig. 8. About 17 minutes for Corpus C.
+  -s, --scale SCALE   how much to simulate (default: full)
+        full            every corpus, as in the paper. About 12 hours.
         fewer-objects   the four Google corpuses with 600 objects per day instead
                         of 2000 and a shorter survival horizon; gives the trends
                         of the paper, not its exact numbers. About 1h45.
-        full            every corpus, as in the paper. Several hours.
+        one-corpus      one Google corpus with the simulation parameters of the
+                        paper; gives the paper's numbers for that corpus, for
+                        every figure except Fig. 8. About 17 minutes for Corpus C.
   -c, --corpus X      the corpus of the one-corpus scale (default: C, by far the
-                      fastest to simulate)
+                      fastest to simulate); without -s, selects that scale
   -f, --figures LIST  comma-separated figures to produce (default: all)
         fig1    GC cost of threshold-based GC vs NORNS, all corpuses
         fig3    optimal GC threshold vs cost ratio, and over time
@@ -74,6 +74,12 @@ while (( $# )); do
     esac
     shift 2
 done
+
+# The default scale is full; -c alone asks for the one-corpus scale.
+if [[ -z "$SCALE" ]]; then
+    if [[ -n "$ONE_CORPUS" ]]; then SCALE="one-corpus"; else SCALE="full"; fi
+fi
+ONE_CORPUS="${ONE_CORPUS:-C}"
 
 case "$SCALE" in
     one-corpus|fewer-objects|full) ;;

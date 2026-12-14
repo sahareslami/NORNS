@@ -13,15 +13,16 @@ The guide has four steps, followed by a reference section:
 4. [Check the numbers](#step-4-check-the-numbers)
 
 ## Before You Start
-`reproduce.sh` runs at one of three scales, selected with `-s`. They differ
+`reproduce.sh` runs at one of three scales, selected with `-s`; without it,
+the `full` scale runs. They differ
 in how much they simulate and therefore in how long they take:
 
 | Scale | Command | Time on 8 cores | CPU time |
 | --- | --- | --- | --- |
-| `one-corpus`, Corpus C (default) | `bash reproduce.sh` | about 17 minutes | about 95 CPU-minutes |
-| `one-corpus`, Corpus A, B or D | `bash reproduce.sh -c A` | 1 to 1.5 hours for A or D, about 2 hours for B | |
+| `full` (default) | `bash reproduce.sh` | about 12 hours | about 47 CPU-hours |
 | `fewer-objects` | `bash reproduce.sh -s fewer-objects` | about 105 minutes | about 9.5 CPU-hours |
-| `full` | `bash reproduce.sh -s full` | several hours | about 40 CPU-hours |
+| `one-corpus`, Corpus C | `bash reproduce.sh -s one-corpus` | about 17 minutes | about 95 CPU-minutes |
+| `one-corpus`, Corpus A, B or D | `bash reproduce.sh -c A` | about 3 hours for A or D, about 4 hours for B | 10 to 14 CPU-hours |
 
 A full-scale threshold run takes from 15 seconds to a few minutes, with rare
 runs at very low thresholds taking up to 40 minutes; a full-scale NORNS run
@@ -179,7 +180,7 @@ among those `plot.py` prints.
 
 ### The one-corpus scale
 The numbers are those of the paper for the corpus that was run. For Corpus C,
-the default:
+the default corpus of this scale:
 
 | Result | NORNS vs THRESHOLD-ORACLE, Corpus C |
 | --- | --- |

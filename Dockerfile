@@ -7,6 +7,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# Arguments given to `docker run` are passed to reproduce.sh, e.g. `-s full`.
-# With no arguments the one-corpus evaluation (Corpus C) runs.
+# A writable matplotlib cache for containers run with --user.
+ENV MPLCONFIGDIR=/tmp/matplotlib
+
+# Arguments given to `docker run` are passed to reproduce.sh, e.g.
+# `-s one-corpus`. With no arguments the full evaluation runs.
 ENTRYPOINT [ "bash", "reproduce.sh" ]
