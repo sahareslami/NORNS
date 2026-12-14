@@ -2,6 +2,9 @@
 results/
 runs/
 
+# the saved runs of the paper: archived separately, too large for git
+paper_results/
+
 # python
 __pycache__/
 *.pyc
