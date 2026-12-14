@@ -20,9 +20,11 @@ corpuses at Google (Corpus A to D in the paper), in
 what its columns mean. `python3 experiments/trace_analyzer.py` prints its
 statistics and draws its survival functions and size distributions.
 
-The paper also uses a trace of Microsoft OneDrive (OrgY). It is not yet
-included in the repository; `reproduce.sh` skips the OneDrive corpus when
-`data/microsoft/onedrive_events.csv` is absent.
+The paper also uses a trace of Microsoft OneDrive (OrgY in the paper), in
+`data/microsoft/onedrive_events.csv`: the object creation and deletion
+requests of one day. The [trace README](data/README.md) describes it as well,
+and `python3 experiments/trace_analyzer_onedrive.py` prints its statistics and
+draws its survival functions and size distribution.
 
 ## Reproducibility
 ### Quick start
@@ -132,6 +134,8 @@ norns/                   the simulator
 experiments/             sweep scripts, analysis and plotting
     README.md            what reproduce.sh does, and how to do it step by step
     trace_analyzer.py    statistics and figures of the Google trace
+    trace_analyzer_onedrive.py
+                         the same for the OneDrive trace
 data/                    the traces
     README.md            how the traces were collected and their format
 examples/                a minimal simulation

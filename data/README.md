@@ -73,3 +73,61 @@ object age:
 ```bash
 python3 experiments/trace_analyzer.py --format png --max-age 1095 --out /tmp/trace
 ```
+
+## Microsoft OneDrive trace
+File: `microsoft/onedrive_events.csv`
+
+This is the trace of the corpus called OrgY in the paper (§5.1) and `onedrive`
+in the code. It holds the object creation and deletion requests of a single
+day, October 15, 2020: 1,258,620 requests, of which 758,127 are creations and
+500,493 are deletions. Every row is one request:
+
+ * `Time`: When the request was made.
+ * `Method`: The kind of request: `1` for a creation, `2` for a deletion.
+ * `Length`: Size of the object in bytes, as given by the request.
+ * `CreateTime`: When the object of the request was created. For a creation it
+   equals `Time`, except in 114 rows. For a deletion it gives the age of the
+   object at deletion, `Time - CreateTime`; it is empty for 107,927 deletions,
+   whose age is therefore unknown. The earliest creation time is
+   August 1, 2020.
+ * `CreateMethod`: `Method` of the request that created the object, always
+   `1`; empty when `CreateTime` is.
+ * `CreateLength`: Size of the object in bytes when it was created; empty
+   when `CreateTime` is. It equals `Length`, except in 772 deletions. The
+   simulator takes the size of a deleted object from this column.
+
+### How the simulator uses the trace
+The loader is `norns/traces_onedrive.py`. It leaves out the requests for
+objects of size zero and the deletions without a `CreateTime`, which leaves
+733,556 creations and 390,349 deletions. Objects are grouped in eight size
+buckets with upper limits of 16 KB, 64 KB, 256 KB, 1 MB, 4 MB, 16 MB and
+64 MB; larger objects form the last bucket.
+
+Unlike the Google trace, this one follows no object over time: a lifetime is
+known only for the objects deleted on that day, and they are between 1 and 75
+days old. The survival function of a size bucket is therefore estimated by
+assuming that objects are created at a constant rate, so that
+
+    P(deleted at age a) = deletions of objects of age a / objects created.
+
+Beyond 75 days the trace says nothing. The simulations of the paper continue
+the survival function with the deletion rate of its final two weeks
+(`--tail constant_hazard`); `--tail immortal` assumes instead that no object
+older than that is deleted.
+
+### Analysis
+`python3 experiments/trace_analyzer_onedrive.py` summarizes the trace: the
+requests and the bytes they create and delete, the distribution of objects and
+bytes over the size buckets, and, per size bucket, the share of objects still
+alive at several ages. It also draws the survival functions (of the corpus and
+per size bucket), the deleted objects by their age at deletion, and the size
+distribution. The survival functions are computed with the functions of the
+loader, so they are the ones the simulator uses.
+
+| Parameter | Default | Meaning |
+| --- | --- | --- |
+| `--trace FILE` | `data/microsoft/onedrive_events.csv` | The trace to analyze. It must have the columns described above. |
+| `--out DIR` | `results/trace_analysis` | The directory the figures are written to. It is created if it does not exist. The tables are printed to the terminal, not saved. |
+| `--format pdf\|png` | `pdf` | The file format of the figures. |
+| `--max-age DAYS` | `365` | The oldest object age shown on the x-axis of the survival figure. Ages beyond the oldest deleted object are extrapolated and drawn dashed. It does not change the printed tables. |
+| `--tail constant_hazard\|immortal` | `constant_hazard` | How the survival function continues beyond the oldest deleted object. |
