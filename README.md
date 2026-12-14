@@ -15,17 +15,11 @@ Garbage in Cloud Object Storage Systems*.
 ## Traces
 The evaluation is driven by object survival statistics from four production
 corpora at Google (OrgX in the submitted paper; Corpora A to D), stored in
-`data/google/object_deletion_events.csv`. To print the trace's statistics and
-plot its survival functions and size distributions, run:
-
-    python3 experiments/trace_analyzer.py
+`data/google/object_deletion_events.csv`.
 
 The paper also uses a one-day trace of object creation and deletion requests
 from Microsoft OneDrive (OrgY in the submitted paper), stored in
-`data/microsoft/onedrive_events.csv`. To print its statistics and plot its
-survival functions and size distribution, run:
-
-    python3 experiments/trace_analyzer_onedrive.py
+`data/microsoft/onedrive_events.csv`.
 
 The [trace README](data/README.md) describes how both traces were collected
 and what their columns mean.
