@@ -13,20 +13,26 @@ that reproduce the evaluation of the paper *NORNS: Reducing the Cost of
 Garbage in Cloud Object Storage Systems*.
 
 ## Traces
-The evaluation is driven by object survival statistics of four production
-corpuses at Google (Corpus A to D in the paper), in
-`data/google/object_deletion_events.csv`. The
-[trace README](data/README.md) describes how the trace was collected and
-what its columns mean. `python3 experiments/trace_analyzer.py` prints its
-statistics and draws its survival functions and size distributions.
+The evaluation is driven by object survival statistics from four production
+corpora at Google (OrgX in the submitted paper; Corpora A to D), stored in
+`data/google/object_deletion_events.csv`. To print the trace's statistics and
+plot its survival functions and size distributions, run:
 
-The paper also uses a trace of Microsoft OneDrive (OrgY in the paper), in
-`data/microsoft/onedrive_events.csv`: the object creation and deletion
-requests of one day. The [trace README](data/README.md) describes it as well,
-and `python3 experiments/trace_analyzer_onedrive.py` prints its statistics and
-draws its survival functions and size distribution.
+    python3 experiments/trace_analyzer.py
+
+The paper also uses a one-day trace of object creation and deletion requests
+from Microsoft OneDrive (OrgY in the submitted paper), stored in
+`data/microsoft/onedrive_events.csv`. To print its statistics and plot its
+survival functions and size distribution, run:
+
+    python3 experiments/trace_analyzer_onedrive.py
+
+The [trace README](data/README.md) describes how both traces were collected
+and what their columns mean.
 
 ## Reproducibility
+Requirements: Python 3.10 or newer, and Bash with GNU coreutils and
+findutils. The package versions are pinned in `requirements.txt`.
 ### Quick start
 ```bash
 git clone https://github.com/sahareslami/NORNS.git
@@ -34,14 +40,12 @@ cd NORNS
 pip install -r requirements.txt
 bash reproduce.sh
 ```
-This runs the full evaluation. It takes about 12 hours on 8 cores to
-reproduce the results of the paper, creating a directory `results` with the
+This runs the full evaluation and reproduces the paper's results. It takes about 12 hours and needs a machine with 8 or more cores and 32GB of RAM. Finally, it
+creates a directory `results` with the
 figures in `results/figures`. The figures are numbered to match the paper; the
 [step-by-step guide](experiments/README.md#output) describes everything else
 that is saved. To check the code faster, two smaller scales are provided.
 
-Requirements: Python 3.10 or newer, and Bash with GNU coreutils and
-findutils. The package versions are pinned in `requirements.txt`.
 
 ### Scales
 `reproduce.sh` runs at one of three scales, selected with `-s`:
@@ -56,14 +60,8 @@ Corpus C is the default of the `one-corpus` scale because it is by far the
 fastest to simulate: about 17 minutes are enough to test the code and
 reproduce the paper's numbers for one corpus, with
 `bash reproduce.sh -s one-corpus`. The other corpuses run the same way, e.g.
-`bash reproduce.sh -c A`, but take longer: about 3 hours for Corpus A or D
-and about 4 hours for Corpus B.
+`bash reproduce.sh -c A`, but take longer.
 
-All scales simulate 1000 days, as the simulated storage system needs to reach
-steady state. Simulations are deterministic, so the `one-corpus` and `full`
-scales reproduce the numbers of the paper exactly; the numbers to expect at
-each scale are in the [step-by-step guide](experiments/README.md). The `full`
-scale needs a machine with 8 or more cores and 32GB of RAM.
 
 `bash reproduce.sh --help` lists every option. An interrupted evaluation can
 be resumed: running the same command again skips the simulations that
