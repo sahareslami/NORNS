@@ -48,13 +48,15 @@ that is saved. To check the code faster, two smaller scales are provided.
 | --- | --- | --- | --- |
 | `full` (default) | `-s full`, or no flag | Every corpus, as in the paper. | about 12 hours |
 | `fewer-objects` | `-s fewer-objects` | The four Google corpuses with fewer objects per day. Reproduces the trends of every figure; NORNS's improvement is somewhat smaller than in the paper. | about 1 hour 45 minutes |
-| `one-corpus` | `-s one-corpus` | One Google corpus with the parameters of the paper. Corpus C is the default; `-c A\|B\|D` selects another. Reproduces the paper's numbers for that corpus, for every figure except Fig. 8. | about 17 minutes for Corpus C; 3 to 4 hours for A, B or D |
+| `one-corpus` | `-s one-corpus` | One corpus with the parameters of the paper. Corpus C is the default; `-c A\|B\|D\|onedrive` selects another. Reproduces the paper's numbers for that corpus, for every figure except Fig. 8. | about 17 minutes for Corpus C; 3 to 4 hours for A, B or D |
 
 Corpus C is the default of the `one-corpus` scale because it is by far the
 fastest to simulate: about 17 minutes are enough to test the code and
 reproduce the paper's numbers for one corpus, with
 `bash reproduce.sh -s one-corpus`. The other corpuses run the same way, e.g.
-`bash reproduce.sh -c A`, but take longer.
+`bash reproduce.sh -c A`, but take longer. `bash reproduce.sh -c onedrive` runs
+the OneDrive corpus alone and produces Fig. 1, 4, 5, 6, 7 and 9: Fig. 3, 8 and
+10 are drawn from the Google corpuses.
 
 
 `bash reproduce.sh --help` lists every option. An interrupted evaluation can

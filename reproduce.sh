@@ -24,19 +24,22 @@ GOOGLE_CORPUSES="A B C D"
 
 usage() {
     cat <<'USAGE'
-reproduce.sh [--scale SCALE] [--corpus A|B|C|D] [--figures LIST] [--jobs N]
-             [--out DIR] [--plot-only]
+reproduce.sh [--scale SCALE] [--corpus A|B|C|D|onedrive] [--figures LIST]
+             [--jobs N] [--out DIR] [--plot-only]
 
   -s, --scale SCALE   how much to simulate (default: full)
         full            every corpus, as in the paper. About 12 hours.
         fewer-objects   the four Google corpuses with 600 objects per day instead
                         of 2000 and a shorter survival horizon; gives the trends
                         of the paper, not its exact numbers. About 1h45.
-        one-corpus      one Google corpus with the simulation parameters of the
+        one-corpus      one corpus with the simulation parameters of the
                         paper; gives the paper's numbers for that corpus, for
                         every figure except Fig. 8. About 17 minutes for Corpus C.
-  -c, --corpus X      the corpus of the one-corpus scale (default: C, by far the
-                      fastest to simulate); without -s, selects that scale
+  -c, --corpus X      the corpus of the one-corpus scale: A, B, C or D of the
+                      Google trace, or onedrive (default: C, by far the fastest
+                      to simulate); without -s, selects that scale. onedrive
+                      produces Fig. 1, 4, 5, 6, 7 and 9 only: Fig. 3, 8 and 10
+                      are drawn from the Google corpuses.
   -f, --figures LIST  comma-separated figures to produce (default: all)
         fig1    GC cost of threshold-based GC vs NORNS, all corpuses
         fig3    optimal GC threshold vs cost ratio, and over time
@@ -85,7 +88,7 @@ case "$SCALE" in
     one-corpus|fewer-objects|full) ;;
     *) die "--scale must be one-corpus, fewer-objects or full, not '$SCALE'" ;;
 esac
-[[ "$ONE_CORPUS" =~ ^[ABCD]$ ]] || die "--corpus must be A, B, C or D, not '$ONE_CORPUS'"
+[[ "$ONE_CORPUS" =~ ^([ABCD]|onedrive)$ ]] || die "--corpus must be A, B, C, D or onedrive, not '$ONE_CORPUS'"
 [[ "$JOBS" =~ ^[1-9][0-9]*$ ]] || die "--jobs must be a positive number, not '$JOBS'"
 [[ -n "$RESULTS" ]] || die "--out needs a directory"
 for fig in ${FIGURES//,/ }; do
@@ -121,7 +124,26 @@ else
     ARRIVALS_LARGE=1500
     TAUS=$(python3 -c "print(' '.join(str(i/100) for i in range(1, 100)))")
 fi
-if [[ "$SCALE" == "one-corpus" ]]; then
+# The OneDrive corpus is part of the full scale, where it is skipped when its
+# trace is absent, and is the whole of the one-corpus scale under -c onedrive.
+RUN_ONEDRIVE=0
+if [[ "$SCALE" == "full" ]]; then
+    RUN_ONEDRIVE=1
+elif [[ "$SCALE" == "one-corpus" && "$ONE_CORPUS" == "onedrive" ]]; then
+    RUN_ONEDRIVE=1
+    GOOGLE_CORPUSES=""
+    [[ -f "$ONEDRIVE_TRACE" || "$PLOT_ONLY" -eq 1 ]] || die "--corpus onedrive needs $ONEDRIVE_TRACE, which was not found"
+    # Fig. 3, 8 and 10 are drawn from the Google corpuses.
+    kept=""
+    for fig in ${FIGURES//,/ }; do
+        case "$fig" in
+            fig3|fig8|fig10) echo "$fig is drawn from the Google corpuses and is not produced with --corpus onedrive; skipping it." ;;
+            *)               kept="${kept:+$kept,}$fig" ;;
+        esac
+    done
+    FIGURES="$kept"
+    [[ -n "$FIGURES" ]] || exit 0
+elif [[ "$SCALE" == "one-corpus" ]]; then
     GOOGLE_CORPUSES="$ONE_CORPUS"
 fi
 # Daily GC IO budgets (GB) of the paper, set at 1.5x each corpus's
@@ -149,14 +171,16 @@ function run_sweeps() {
     local name="$1" arrivals="$2" packing="$3"
     local common=(OUT="$RUNS/$name" LOGDIR="$LOGS/$name" ARRIVALS="$arrivals" PACKING="$packing")
 
-    echo "### $name: Google corpuses ($GOOGLE_CORPUSES)"
-    env "${common[@]}" CORPUSES="$GOOGLE_CORPUSES" TRACE=google TRACE_PATH="$GOOGLE_TRACE" \
-        bash experiments/sweep_threshold.sh || FAILED=1
-    env "${common[@]}" CORPUSES="$GOOGLE_CORPUSES" TRACE=google TRACE_PATH="$GOOGLE_TRACE" \
-        bash experiments/sweep_norns.sh || FAILED=1
+    if [[ -n "$GOOGLE_CORPUSES" ]]; then
+        echo "### $name: Google corpuses ($GOOGLE_CORPUSES)"
+        env "${common[@]}" CORPUSES="$GOOGLE_CORPUSES" TRACE=google TRACE_PATH="$GOOGLE_TRACE" \
+            bash experiments/sweep_threshold.sh || FAILED=1
+        env "${common[@]}" CORPUSES="$GOOGLE_CORPUSES" TRACE=google TRACE_PATH="$GOOGLE_TRACE" \
+            bash experiments/sweep_norns.sh || FAILED=1
+    fi
 
-    if [[ "$SCALE" != "full" ]]; then
-        :                       # the OneDrive corpus is part of the full scale only
+    if [[ "$RUN_ONEDRIVE" -eq 0 ]]; then
+        :
     elif have_onedrive; then
         # Lifetimes are observed for ~90 days only; beyond that the trace is
         # extrapolated with the deletion rate of its final two weeks.
@@ -224,7 +248,7 @@ function io_budget() {
 
 # ----------------------------------------------------------- experiments ----
 if [[ "$PLOT_ONLY" -eq 0 ]]; then
-    echo "Scale: $SCALE (corpuses: $GOOGLE_CORPUSES$([[ "$SCALE" == "full" ]] && have_onedrive && echo " onedrive"); $DAYS days, $((2 * ARRIVALS_MAIN)) objects/day, $(wc -w <<< "$TAUS") thresholds), $JOBS parallel jobs"
+    echo "Scale: $SCALE (corpuses: $(echo $GOOGLE_CORPUSES $([[ "$RUN_ONEDRIVE" -eq 1 ]] && have_onedrive && echo onedrive)); $DAYS days, $((2 * ARRIVALS_MAIN)) objects/day, $(wc -w <<< "$TAUS") thresholds), $JOBS parallel jobs"
     started=$(date +%s)
     # The ratio-change and IO-budget experiments take THRESHOLD-ORACLE's
     # threshold from the main sweep, so they need it as well.

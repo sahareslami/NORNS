@@ -191,6 +191,10 @@ the default corpus of this scale:
 THRESHOLD-ORACLE's thresholds are 2%, 4% and 6% (Fig. 3). The ratio-change
 experiment (Fig. 8) uses Corpus A and B and is not part of the one-corpus scale.
 
+`bash reproduce.sh -c onedrive` runs the OneDrive corpus alone: the main and
+packing experiments, for Fig. 1, 4, 5, 6, 7 and 9. Fig. 3, 8 and 10 are drawn
+from the Google corpuses and are skipped.
+
 ### The fewer-objects scale
 NORNS's improvement over THRESHOLD-ORACLE grows with the number of objects,
 so at this scale it is somewhat smaller than in the paper:
@@ -257,8 +261,8 @@ day 500.
 
 | | `one-corpus` | `fewer-objects` | `full` |
 | --- | --- | --- | --- |
-| Corpuses | one Google corpus: C unless `-c` selects another | the four Google corpuses | every corpus |
-| Experiments | main, packing and IO budget | all four | all four |
+| Corpuses | one corpus: C unless `-c` selects another Google corpus or `onedrive` | the four Google corpuses | every corpus |
+| Experiments | main, packing and IO budget (no IO budget with `-c onedrive`) | all four | all four |
 | Objects per packing round, main and ratio change | 1000 | 300 | 1000 |
 | Objects per packing round, packing and IO budget | 1500 | 450 | 1500 |
 | IO budgets | as in the paper | scaled down by the same factor as the objects | as in the paper |
