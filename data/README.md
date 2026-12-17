@@ -42,17 +42,6 @@ The table in the dataset contains the following columns:
  * `weighted_departures`: Distribution of byte-weighted departures (normalized
    between 0 and 1).
 
-### Corpus names
-In this repository the four corpuses are named `A`, `B`, `C` and `D`, as in the
-paper. The `corpus_id` column originally held the identifiers below; they were
-renamed for readability and the file is otherwise unchanged.
-
-| `corpus_id` in this repository | Original `corpus_id` |
-| --- | --- |
-| `A` | `5a9a6` |
-| `B` | `ae296` |
-| `C` | `c4ebd` |
-| `D` | `262ec` |
 
 ### Analysis
 `python3 experiments/trace_analyzer.py` summarizes the trace: per corpus, the
@@ -79,8 +68,7 @@ File: `microsoft/onedrive_events.csv`
 
 This is the trace of the corpus called OrgY in the paper (§5.1) and `onedrive`
 in the code. It holds the object creation and deletion requests of a single
-day, October 15, 2020: 1,258,620 requests, of which 758,127 are creations and
-500,493 are deletions. Every row is one request:
+day, October 15, 2020. Every row is one request:
 
  * `Time`: When the request was made.
  * `Method`: The kind of request: `1` for a creation, `2` for a deletion.
