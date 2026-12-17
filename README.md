@@ -1,5 +1,7 @@
 # NORNS
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25338298.svg)](https://doi.org/10.5281/zenodo.25338298)
+
 <p align="center">
 NORNS is a self-tuning garbage collection (GC) scheme for cloud object storage
 systems. It uses object lifetime distributions to decide, per container, when
