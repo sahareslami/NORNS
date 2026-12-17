@@ -74,20 +74,15 @@ day, October 15, 2020. Every row is one request:
  * `Method`: The kind of request: `1` for a creation, `2` for a deletion.
  * `Length`: Size of the object in bytes, as given by the request.
  * `CreateTime`: When the object of the request was created. For a creation it
-   equals `Time`, except in 114 rows. For a deletion it gives the age of the
-   object at deletion, `Time - CreateTime`; it is empty for 107,927 deletions,
-   whose age is therefore unknown. The earliest creation time is
+   equals `Time`. For a deletion it gives the age of the
+   object at deletion, `Time - CreateTime`. The earliest creation time is
    August 1, 2020.
  * `CreateMethod`: `Method` of the request that created the object, always
-   `1`; empty when `CreateTime` is.
- * `CreateLength`: Size of the object in bytes when it was created; empty
-   when `CreateTime` is. It equals `Length`, except in 772 deletions. The
-   simulator takes the size of a deleted object from this column.
+   `1`.
+ * `CreateLength`: Size of the object in bytes when it was created.
 
 ### How the simulator uses the trace
-The loader is `norns/traces_onedrive.py`. It leaves out the requests for
-objects of size zero and the deletions without a `CreateTime`, which leaves
-733,556 creations and 390,349 deletions. Objects are grouped in eight size
+The loader is `norns/traces_onedrive.py`. Objects are grouped in eight size
 buckets with upper limits of 16 KB, 64 KB, 256 KB, 1 MB, 4 MB, 16 MB and
 64 MB; larger objects form the last bucket.
 
