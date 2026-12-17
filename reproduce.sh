@@ -28,7 +28,7 @@ reproduce.sh [--scale SCALE] [--corpus A|B|C|D|onedrive] [--figures LIST]
              [--jobs N] [--out DIR] [--plot-only]
 
   -s, --scale SCALE   how much to simulate (default: full)
-        full            every corpus, as in the paper. About 12 hours.
+        full            every corpus, as in the paper. About 10.5 hours.
         fewer-objects   the four Google corpuses with 600 objects per day instead
                         of 2000 and a shorter survival horizon; gives the trends
                         of the paper, not its exact numbers. About 1h45.

@@ -19,10 +19,11 @@ in how much they simulate and therefore in how long they take:
 
 | Scale | Command | Time on 8 cores | CPU time |
 | --- | --- | --- | --- |
-| `full` (default) | `bash reproduce.sh` | about 12 hours | about 47 CPU-hours |
+| `full` (default) | `bash reproduce.sh` | about 10.5 hours | about 46 CPU-hours |
 | `fewer-objects` | `bash reproduce.sh -s fewer-objects` | about 105 minutes | about 9.5 CPU-hours |
 | `one-corpus`, Corpus C | `bash reproduce.sh -s one-corpus` | about 17 minutes | about 95 CPU-minutes |
 | `one-corpus`, Corpus A, B or D | `bash reproduce.sh -c A` | about 3 hours for A or D, about 4 hours for B | 10 to 14 CPU-hours |
+| `one-corpus`, OneDrive | `bash reproduce.sh -c onedrive` | about 3.5 hours | about 11 CPU-hours |
 
 A full-scale threshold run takes from 15 seconds to a few minutes, with rare
 runs at very low thresholds taking up to 40 minutes; a full-scale NORNS run
@@ -94,7 +95,7 @@ bash experiments/sweep_threshold.sh       # 396 runs -> results/runs/main
 bash experiments/sweep_norns.sh           #  12 runs -> results/runs/main
 ```
 The OneDrive corpus is added to the same directory. Its lifetimes are observed
-for about 90 days only, so the trace is extrapolated with the deletion rate of
+for 75 days only, so the trace is extrapolated with the deletion rate of
 its final two weeks (`TAIL=constant_hazard`):
 ```bash
 OD="CORPUSES=onedrive TRACE=onedrive TRACE_PATH=data/microsoft/onedrive_events.csv TAIL=constant_hazard"
