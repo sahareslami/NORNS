@@ -34,7 +34,7 @@ cd NORNS
 pip install -r requirements.txt
 bash reproduce.sh
 ```
-This runs the full evaluation and reproduces the paper's results. It takes about 10.5 hours, OneDrive included, and needs a machine with 8 or more cores and 32GB of RAM. Finally, it
+This runs the full evaluation and reproduces the paper's results. It takes about 10.5 hours, and needs a machine with 8 or more cores and 32GB of RAM. Finally, it
 creates a directory `results` with the
 figures in `results/figures`. The figures are numbered to match the paper; the
 [step-by-step guide](experiments/README.md#output) describes everything else
@@ -48,7 +48,7 @@ that is saved. To check the code faster, two smaller scales are provided.
 | --- | --- | --- | --- |
 | `full` (default) | `-s full`, or no flag | Every corpus, the four Google corpuses and OneDrive, as in the paper. | about 10.5 hours |
 | `fewer-objects` | `-s fewer-objects` | The four Google corpuses with fewer objects per day. Reproduces the trends of every figure; NORNS's improvement is somewhat smaller than in the paper. | about 1 hour 45 minutes |
-| `one-corpus` | `-s one-corpus` | One corpus with the parameters of the paper. Corpus C is the default; `-c A\|B\|D\|onedrive` selects another. Reproduces the paper's numbers for that corpus, for every figure except Fig. 8 (for OneDrive, also except Fig. 3 and 10). | about 17 minutes for Corpus C; 3 to 4 hours for A, B, D or OneDrive |
+| `one-corpus` | `-s one-corpus` | One corpus with the parameters of the paper. Corpus C is the default; `-c A\|B\|D\|onedrive` selects another. Reproduces the paper's numbers for that corpus, for every figure except Fig. 8. | about 17 minutes for Corpus C; 3 to 4 hours for A, B, D or OneDrive |
 
 Corpus C is the default of the `one-corpus` scale because it is by far the
 fastest to simulate: about 17 minutes are enough to test the code and
