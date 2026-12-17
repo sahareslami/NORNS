@@ -14,7 +14,7 @@ Garbage in Cloud Object Storage Systems*.
 
 ## Traces
 The evaluation is driven by object survival statistics from four production
-corpora at Google (OrgX in the submitted paper; Corpora A to D), stored in
+corpuses at Google (OrgX in the submitted paper; Corpora A to D), stored in
 `data/google/object_deletion_events.csv`.
 
 The paper also uses a one-day trace of object creation and deletion requests
