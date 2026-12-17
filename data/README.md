@@ -76,7 +76,8 @@ day, October 15, 2020. Every row is one request:
  * `CreateTime`: When the object of the request was created. For a creation it
    equals `Time`. For a deletion it gives the age of the
    object at deletion, `Time - CreateTime`. The earliest creation time is
-   August 1, 2020.
+   August 1, 2020. It is empty for 107,927 deletions, which the simulator
+   leaves out.
  * `CreateMethod`: `Method` of the request that created the object, always
    `1`.
  * `CreateLength`: Size of the object in bytes when it was created.

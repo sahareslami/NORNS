@@ -213,8 +213,10 @@ the paper's.
 
 ### The full scale
 The numbers are those of the paper for every corpus. Averaged over ratios 5,
-10 and 15, NORNS's GC cost is 3.7%, 19.7%, 8.6% and 6.2% lower than
-THRESHOLD-ORACLE's on Corpus A, B, C and D (Fig. 6).
+10 and 15, NORNS's GC cost is 3.7%, 19.7%, 8.6%, 6.2% and 6.0% lower than
+THRESHOLD-ORACLE's on Corpus A, B, C, D and OneDrive (Fig. 6). The
+[claims](../README.md#claims) in the main README list the expected result of
+every other figure.
 
 ## Reference
 ### GC policies
