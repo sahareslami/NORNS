@@ -55,9 +55,7 @@ a 10% threshold.
 bash reproduce.sh -s one-corpus
 ```
 This runs Corpus C, the fastest corpus, with the parameters of the paper and
-draws every figure except Fig. 8 in `results/figures`. In the output under
-`fig6`, NORNS's GC cost should be 15.7%, 7.5% and 2.7% lower than
-THRESHOLD-ORACLE's at IO-storage-cost-ratios 5, 10 and 15.
+draws every figure except Fig. 8 in `results/figures`.
 
 ## Detailed Instructions
 ### Full evaluation
