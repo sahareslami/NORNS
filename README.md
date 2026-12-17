@@ -91,11 +91,6 @@ a ratio is given.
 | **C7.** NORNS keeps its advantage under lifetime-aware packing. | §5.6, Fig. 9 | 9.7% lower on average: 3.3% (A), 20.9% (B), 11.0% (C), 8.2% (D), 4.8% (OneDrive). |
 | **C8.** NORNS keeps its advantage under a limited IO budget. | §5.7, Fig. 10 | At ratio 10, 10.5% lower on average with a fixed budget (A 3.5%, B 21.4%, C 12.9%, D 4.3%) and 10.2% lower with a varying one (A 3.4%, B 20.9%, C 12.3%, D 4.3%). |
 
-Two notes for comparing the artifact with the paper:
-- The overhead of NORNS (§5.8) is an analytical argument, so no experiment
-  corresponds to it.
-- The submitted paper says that the OneDrive trace observes lifetimes of up to
-  roughly 90 days. The oldest deleted object in the trace is 75 days old.
 
 ### Scales
 The full evaluation can be replaced by a shorter one. `reproduce.sh` runs at one
