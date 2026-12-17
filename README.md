@@ -74,23 +74,8 @@ that is saved.
 An interrupted evaluation can be resumed: running the same command again skips
 the simulations that finished. `bash reproduce.sh --help` lists every option.
 
-### Claims
-The simulator is deterministic, so the full evaluation should give exactly the
-numbers below. "Lower" compares the GC cost of NORNS with that of
-THRESHOLD-ORACLE, averaged over the IO-storage-cost-ratios 5, 10 and 15 unless
-a ratio is given.
-
-| Claim | Where | Expected result |
-| --- | --- | --- |
-| **C1.** NORNS improves both IO and storage overhead over any static threshold. | §5.2, Fig. 5 | The NORNS points lie to the lower left of the threshold curve in every corpus. |
-| **C2.** NORNS has a lower GC cost than the best static threshold. | §5.4, Fig. 1 and 6 | 8.8% lower on average: 3.7% (A), 19.7% (B), 8.6% (C), 6.2% (D), 6.0% (OneDrive). |
-| **C3.** NORNS has a lower GC cost than the thresholds used in practice (5% to 10%). | §5.4, Fig. 1 and 6 | From about 22% lower (C) to 56% lower (OneDrive). |
-| **C4.** No single threshold suits every corpus and ratio. | §3.2 and §5.3, Fig. 3 | The best threshold ranges from 2% (C) to 32% (B). |
-| **C5.** NORNS collects containers at different garbage levels instead of at one threshold. | §5.4, Fig. 7 | The distribution of NORNS is spread out, most clearly in Corpus B; that of THRESHOLD-ORACLE peaks at its threshold. |
-| **C6.** NORNS adapts to a change of the ratio without tuning. | §5.5, Fig. 8 | When the ratio rises from 5 to 15 on day 500, the storage overhead of NORNS rises from about 7% to 12% (A) and 8% to 13% (B), and its GC cost stays below that of THRESHOLD-ORACLE. |
-| **C7.** NORNS keeps its advantage under lifetime-aware packing. | §5.6, Fig. 9 | 9.7% lower on average: 3.3% (A), 20.9% (B), 11.0% (C), 8.2% (D), 4.8% (OneDrive). |
-| **C8.** NORNS keeps its advantage under a limited IO budget. | §5.7, Fig. 10 | At ratio 10, 10.5% lower on average with a fixed budget (A 3.5%, B 21.4%, C 12.9%, D 4.3%) and 10.2% lower with a varying one (A 3.4%, B 20.9%, C 12.3%, D 4.3%). |
-
+The [claims page](CLAIMS.md) lists the main claims of the paper, with the figure
+and the numbers to expect for each.
 
 ### Scales
 The full evaluation can be replaced by a shorter one. `reproduce.sh` runs at one
@@ -185,6 +170,7 @@ experiments/             sweep scripts, analysis and plotting
     trace_analyzer_onedrive.py
                          the same for the OneDrive trace
 paper/                   the accepted submission
+CLAIMS.md                the claims of the paper and the expected results
 data/                    the traces
     README.md            how the traces were collected and their format
 examples/                a minimal simulation
